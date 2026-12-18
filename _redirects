@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects
+# www → apex (configurar no dashboard do Cloudflare)
+# https://www.eknock.com/* https://eknock.com/:splat 301
+
+# SPA fallback (não necessário aqui pois é single-page puro)
+# /*  /index.html  200
