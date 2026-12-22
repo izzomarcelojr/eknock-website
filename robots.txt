@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eknock-holy40project.norahsphere.workers.dev/sitemap.xml
