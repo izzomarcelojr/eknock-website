@@ -64,14 +64,15 @@
   /* ═════════ HERO ═════════ */
   .hero{
     min-height:100svh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    display:flex;flex-direction:column;align-items:center;
     text-align:center;
     position:relative;
-    padding:96px 24px 90px;
+    padding:96px 24px 40px;
     background:
       radial-gradient(ellipse 55% 42% at 50% 10%, rgba(171,132,56,.08) 0%, transparent 65%),
       var(--paper);
   }
+  .hero__content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding-bottom:24px}
   .hero__eyebrow{
     font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);
     margin-top:10px;margin-bottom:26px;opacity:0;animation:fadeUp .8s var(--ease) .2s forwards;
@@ -101,11 +102,11 @@
 
   /* subtle scroll indicator, no label */
   .scrollcue{
-    position:absolute;bottom:67px;left:0;right:0;margin:0 auto;
+    flex:0 0 auto;margin:32px auto 0;
     display:flex;justify-content:center;width:24px;
     opacity:0; animation:fadeUp .9s var(--ease) .8s forwards;
   }
-  @media (max-width:760px){ .scrollcue{bottom:82px} }
+  @media (max-width:760px){ .scrollcue{margin-top:17px} }
   .scrollcue .pill{
     width:24px;height:38px;border-radius:999px;border:1.3px solid var(--gold);
     position:relative;
@@ -494,7 +495,7 @@
       var(--white);
     border-top:1px solid var(--g200);text-align:center;
   }
-  .visit h2{font-weight:700;font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-0.025em;color:var(--ink);line-height:1.18;max-width:18ch;margin:0 auto}
+  .visit h2{font-weight:700;font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-0.025em;color:var(--ink);line-height:1.18;max-width:30ch;margin:0 auto}
   .visit h2 b{font-weight:800;color:var(--gold-deep)}
   .visit p{margin:16px auto 0;max-width:46ch;color:var(--g700);font-weight:400;font-size:15.5px;line-height:1.6}
   .btn-visit{margin-top:32px;padding:15px 30px;font-size:14.5px}
@@ -529,9 +530,11 @@
 
 <!-- ═════════ HERO ═════════ -->
 <section class="hero">
-  <span class="hero__eyebrow">Hello, Fawaz.</span>
-  <h1>Your audience expects a second.<br>Your current site asks for <b>twenty-three</b>.</h1>
-  <p class="hero__sub">Everything that already exists, your music, your image, your story, rebuilt from the ground up to finally do it justice.</p>
+  <div class="hero__content">
+    <span class="hero__eyebrow">Hello, Fawaz.</span>
+    <h1>Your audience expects a second.<br>Your current site asks for <b>twenty-three</b>.</h1>
+    <p class="hero__sub">Everything that already exists, your music, your image, your story, rebuilt from the ground up to finally do it justice.</p>
+  </div>
   <div class="scrollcue">
     <div class="pill"><div class="dot"></div></div>
   </div>
@@ -772,6 +775,7 @@
         
         
         
+        
         <div class="cur-card cur-feat" data-img="1" style="--ar:1.7808"><img src="images/img_be4becab6377.webp" alt="Exclusive image created for the E-Knock site" loading="lazy"><span class="cap">Exclusive</span></div>
           <div class="cur-card" data-img="3" style="--ar:0.75"><img src="images/img_073542b0e17d.webp" alt="Exclusive image created for the E-Knock site" loading="lazy"><span class="cap">Exclusive</span></div>
           <div class="cur-card" data-img="2" style="--ar:1.3333"><img src="images/img_6bb429ca5c6a.webp" alt="Exclusive image created for the E-Knock site" loading="lazy"><span class="cap">Exclusive</span></div>
@@ -781,6 +785,7 @@
           <div class="cur-card" data-img="9" style="--ar:0.7501"><img src="images/img_1a69d56a85b2.webp" alt="Exclusive image created for the E-Knock site" loading="lazy"><span class="cap">Exclusive</span></div>
           <div class="cur-card" data-img="8" style="--ar:1.3333"><img src="images/img_d321851d0c99.webp" alt="Exclusive image created for the E-Knock site" loading="lazy"><span class="cap">Exclusive</span></div>
           <div class="cur-card" data-img="7" style="--ar:1.9374"><img src="images/img_da53d2194215.webp" alt="Exclusive image created for the E-Knock site" loading="lazy"><span class="cap">Exclusive</span></div>
+
 
 
 
@@ -949,6 +954,7 @@
         
         
         
+        
         <div class="slide-card vin-card"><img src="images/img_03546401a5e1.webp" alt="Vinyl mockup created for an E-Knock single or EP"></div>
         <div class="slide-card vin-card"><img src="images/img_4a6f6887aba2.webp" alt="Vinyl mockup created for an E-Knock single or EP"></div>
         <div class="slide-card vin-card"><img src="images/img_d79aa01983f1.webp" alt="Vinyl mockup created for an E-Knock single or EP"></div>
@@ -957,6 +963,7 @@
         <div class="slide-card vin-card"><img src="images/img_4f36d309dbda.webp" alt="Vinyl mockup created for an E-Knock single or EP"></div>
         <div class="slide-card vin-card"><img src="images/img_1a813ae36d4e.webp" alt="Vinyl mockup created for an E-Knock single or EP"></div>
         <div class="slide-card vin-card"><img src="images/img_83c37fc3ce3e.webp" alt="Vinyl mockup created for an E-Knock single or EP"></div>
+
 
 
 
