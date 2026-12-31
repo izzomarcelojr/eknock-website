@@ -164,9 +164,10 @@
     box-shadow:0 24px 60px rgba(29,29,31,.12);
     border:1px solid var(--g200);
     background:var(--g100);
+    touch-action:pan-y;
   }
   @media (max-width:760px){ .compare{aspect-ratio:8/9} }
-  .compare .layer{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+  .compare .layer{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y}
   .compare .layer::-webkit-scrollbar{display:none}
   .compare .layer img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
   .compare .after-layer{clip-path:inset(0 0 0 var(--pos, 50%))}
@@ -765,7 +766,7 @@
       <div class="plus-note__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg></div>
       <div>
         <h4>One more thing, as a plus</h4>
-        <p>None of this exists on the site yet, by design, nothing was added without your go-ahead. The new site's security policy is strict on purpose, so it's ready to receive Google Tag Manager, GA4, the Meta Pixel, Hotjar or similar the moment you ask: each one just needs its own domain allowed, a quick, deliberate step, not a missing feature, so tracking and conversion data actually work if you ever run paid campaigns. This is just the technical groundwork. Running ads or managing campaigns isn't something we offer.</p>
+        <p>None of these tracking and analytics tags exist on the site yet, by design, nothing was added without your go-ahead. The new site's security policy is strict on purpose, so it's ready to receive Google Tag Manager, GA4, the Meta Pixel, Hotjar or similar the moment you ask: each one just needs its own domain allowed, a quick, deliberate step, not a missing feature, so tracking and conversion data actually work if you ever run paid campaigns. This is just the technical groundwork. Running ads or managing campaigns isn't something we offer.</p>
       </div>
     </div>
   </div>
@@ -783,6 +784,8 @@
     <div class="rv">
       <div class="cur-gallery" id="curGallery">
         <div class="cur-track-inner" id="curTrackInner">
+        
+        
         
         
         
@@ -976,6 +979,8 @@
 
 
 
+        
+        
         </div>
       </div>
       <div class="slider-nav">
@@ -990,6 +995,8 @@
         <p>Each single and EP got an exclusive mockup, shot as if it were a real record. All eight, complete.</p>
       </div>
       <div class="slider-track" id="vinTrack">
+        
+        
         
         
         
@@ -1182,6 +1189,8 @@
 
 
 
+      
+      
       </div>
       <div class="slider-nav">
         <button class="snav-btn" id="vinPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
@@ -1510,22 +1519,40 @@
   }
   range.addEventListener('input', function(){ setPos(parseFloat(range.value)); });
 
-  var dragging = false;
+  var dragging = false, trackingPointerId = null, decided = false, startX = 0, startY = 0;
   function pctFromClientX(clientX){
     var rect = box.getBoundingClientRect();
     return ((clientX - rect.left) / rect.width) * 100;
   }
   box.addEventListener('pointerdown', function(e){
-    dragging = true;
-    box.setPointerCapture(e.pointerId);
-    setPos(pctFromClientX(e.clientX));
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    trackingPointerId = e.pointerId;
+    decided = (e.pointerType === 'mouse');
+    dragging = decided;
+    startX = e.clientX; startY = e.clientY;
+    if(decided){ box.setPointerCapture(e.pointerId); setPos(pctFromClientX(e.clientX)); }
   });
   box.addEventListener('pointermove', function(e){
+    if(e.pointerId !== trackingPointerId) return;
+    if(!decided){
+      var dx = e.clientX - startX, dy = e.clientY - startY;
+      if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      decided = true;
+      if(Math.abs(dx) > Math.abs(dy)){
+        dragging = true;
+        box.setPointerCapture(e.pointerId);
+      } else {
+        trackingPointerId = null;
+        return;
+      }
+    }
     if(!dragging) return;
+    e.preventDefault();
     setPos(pctFromClientX(e.clientX));
-  });
-  box.addEventListener('pointerup', function(){ dragging = false; });
-  box.addEventListener('pointercancel', function(){ dragging = false; });
+  }, {passive:false});
+  function endDrag(){ dragging = false; decided = false; trackingPointerId = null; }
+  box.addEventListener('pointerup', endDrag);
+  box.addEventListener('pointercancel', endDrag);
   setPos(50);
 
   var syncing = false;
